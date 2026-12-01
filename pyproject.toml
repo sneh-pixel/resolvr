@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resolvr"
+version = "0.1.0"
+description = "Entity resolution for messy business records: blocking, learned matching, constrained clustering"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Sneha Singha" }]
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov>=4", "ruff>=0.4"]
+
+[project.scripts]
+resolvr = "resolvr.__main__:main"
+
+[tool.setuptools]
+packages = ["resolvr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
